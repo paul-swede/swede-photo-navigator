@@ -1,0 +1,17 @@
+version: '3'
+
+services:
+  app:
+    build: .
+    container_name: swede_app_local
+    ports:
+      - "3050:3000"
+    environment:
+      - DATABASE_URL=file:/app/prisma/dev.db
+      - HOSTNAME=0.0.0.0
+    volumes:
+      # Mount the prisma directory (allows WAL file creation)
+      - ./prisma:/app/prisma
+      # Persist uploads locally
+      - ./public/uploads:/app/public/uploads
+    user: "1001:1001" # Run as nextjs user to match Dockerfile

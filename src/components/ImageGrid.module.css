@@ -1,0 +1,120 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-8);
+    padding: 40px 0;
+}
+
+.empty {
+    display: flex;
+    justify-content: center;
+    padding-top: 100px;
+}
+
+.emptyText {
+    color: var(--foreground-muted);
+    font-size: 18px;
+    font-family: var(--font-body);
+}
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    /* 6px */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+    /* Subtle lift */
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    /* Hover lift */
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.aspectRatio {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%;
+    /* 4:3 */
+    background: #EAEAEA;
+}
+
+.img {
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(34, 34, 33, 0.4);
+    /* Overlay charcoal */
+    opacity: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card:hover .overlay {
+    opacity: 1;
+}
+
+.actionBtn {
+    background: #FFFFFF;
+    color: var(--swede-charcoal);
+    border: none;
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    box-shadow: var(--shadow-button);
+}
+
+.info {
+    padding: 20px;
+}
+
+.name {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--foreground);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    font-size: 12px;
+    color: var(--foreground);
+    background: var(--swede-light-grey);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+}
+
+.moreTags {
+    font-size: 12px;
+    color: var(--foreground-muted);
+    padding: 4px;
+}

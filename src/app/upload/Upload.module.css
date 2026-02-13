@@ -1,0 +1,105 @@
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(100vh - 100px);
+    /* minus header */
+    padding: 24px;
+    background: var(--background);
+}
+
+.card {
+    width: 100%;
+    max-width: 800px;
+    background: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    /* 12px */
+    padding: 80px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    /* Dialog elevation */
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 36px;
+    margin-bottom: 16px;
+    color: var(--foreground);
+}
+
+.subtitle {
+    color: var(--foreground-muted);
+    font-size: 16px;
+    margin-bottom: 48px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: var(--font-body);
+}
+
+.dropzone {
+    border: 2px dashed var(--swede-light-grey);
+    border-radius: var(--radius-md);
+    /* 6px per design system input radius? or larger? Using 12px for containers */
+    border-radius: 12px;
+    padding: 80px;
+    position: relative;
+    transition: all 0.2s;
+    cursor: pointer;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--swede-cream);
+}
+
+.dropzone:hover,
+.active {
+    border-color: var(--swede-yellow);
+    background: #FFF;
+    box-shadow: var(--shadow-sm);
+}
+
+.input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    color: var(--foreground-muted);
+}
+
+.status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+    color: var(--swede-yellow);
+}
+
+.successIcon {
+    color: #2dce89;
+    /* Success color from tokens */
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

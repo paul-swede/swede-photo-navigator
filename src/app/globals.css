@@ -1,27 +1,57 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Swede Brand Colors */
+  --swede-cream: #FAF9F6;
+  --swede-yellow: #F0D88B;
+  --swede-charcoal: #222221;
+  --swede-light-grey: #E3E1DA;
+  --swede-dark-grey: #C5C3BC;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Semantic Colors */
+  --background: var(--swede-cream);
+  --background-secondary: var(--swede-light-grey);
+  --foreground: var(--swede-charcoal);
+  --foreground-muted: var(--swede-dark-grey);
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
+  --primary: var(--swede-charcoal);
+  --primary-foreground: var(--swede-cream);
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --accent: var(--swede-yellow);
+  --accent-foreground: var(--swede-charcoal);
+
+  /* Borders */
+  --border-color: var(--swede-dark-grey);
+  --border-width: 1px;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-pill: 5em;
+
+  /* Fonts */
+  --font-heading: var(--font-heading), sans-serif;
+  /* PPAgrandir fallback */
+  --font-body: var(--font-body), sans-serif;
+  /* Barlow */
+
+  /* Shadows (Luxury) */
+  --shadow-xs: 0 1px 2px 0 rgba(34, 34, 33, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(34, 34, 33, 0.1), 0 1px 2px -1px rgba(34, 34, 33, 0.1);
+  --shadow-default: 0 4px 6px -1px rgba(34, 34, 33, 0.1), 0 2px 4px -2px rgba(34, 34, 33, 0.1);
+  --shadow-md: 0 10px 15px -3px rgba(34, 34, 33, 0.1), 0 4px 6px -4px rgba(34, 34, 33, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(34, 34, 33, 0.1), 0 8px 10px -6px rgba(34, 34, 33, 0.1);
+  --shadow-xl: 0 25px 50px -12px rgba(34, 34, 33, 0.25);
+
+  /* Sidebar */
+  --sidebar-width: 280px;
 }
 
 * {
@@ -30,13 +60,59 @@ body {
   margin: 0;
 }
 
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* Utilities */
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--swede-dark-grey);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A0A09C;
 }
